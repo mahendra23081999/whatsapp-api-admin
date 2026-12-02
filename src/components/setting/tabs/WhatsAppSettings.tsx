@@ -126,6 +126,17 @@ const WhatsAppSettings = () => {
             />
           </div>
           <div className="space-y-1.5 flex flex-col">
+            <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">Facebook Pages Configuration ID</Label>
+            <Input
+              type={storedSettings?.show_whatsapp_config ? "text" : "password"}
+              value={storedSettings?.show_whatsapp_config ? (settings.facebook_configuration_id ?? "") : (settings.facebook_configuration_id ? "••••••••" : "")}
+              onChange={(e) => onChange("facebook_configuration_id", e.target.value)}
+              placeholder="Facebook Login for Business config (General, with Pages)"
+              readOnly={!storedSettings?.show_whatsapp_config}
+              className={`h-11 bg-(--input-color) dark:bg-page-body border-(--input-border-color) p-3 ${!storedSettings?.show_whatsapp_config ? "opacity-70 cursor-not-allowed" : ""}`}
+            />
+          </div>
+          <div className="space-y-1.5 flex flex-col">
             <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">Webhook Verification Token</Label>
             <Input
               type={storedSettings?.show_whatsapp_config ? "text" : "password"}

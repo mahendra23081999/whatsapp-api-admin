@@ -22,7 +22,7 @@ const FacebookLeadSettings = () => {
   const onChange = (key: keyof AppSettings, value: AppSettings[keyof AppSettings]) => {
     dispatch(updateSettingField({ key, value }));
   };
-  const ImageBaseUrlFacebook = 'https://whatsapp-api-1-909486928139.asia-south1.run.app';
+  const ImageBaseUrlFacebook = 'https://backendwhatsappapi-380382042479.asia-south1.run.app/';
   return (
     <div className="space-y-5">
       <SettingCard

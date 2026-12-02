@@ -18,6 +18,7 @@ export const AICallingForm: React.FC<SharedFormProps> = ({
   labelClass,
   inputClass,
 }) => {
+  
   const isOpenHero = activeSection === "hero";
   const isOpenCapabilities = activeSection === "capabilities";
   const isOpenFaq = activeSection === "faqs";

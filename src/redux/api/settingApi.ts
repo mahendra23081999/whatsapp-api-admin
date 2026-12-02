@@ -32,6 +32,7 @@ export interface AppSettings {
   app_id: string | null;
   app_secret: string | null;
   configuration_id: string | null;
+  facebook_configuration_id?: string | null;
 
   ig_app_id?: string;
   ig_app_secret?: string;

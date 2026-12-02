@@ -15,10 +15,11 @@ export const AutomationForm: React.FC<SharedFormProps> = ({
   labelClass,
   inputClass,
 }) => {
+
   const isOpenHero = activeSection === "hero";
   const isOpenFlowNodes = activeSection === "flow_nodes";
   const isOpenUseCases = activeSection === "use_cases";
-  const isOpenFaq = activeSection === "faqs";
+  const isOpenFaq = activeSection === "faqs";   
 
   // Flow Nodes List
   const nodesList = Array.isArray(data.flow_nodes?.nodes) ? data.flow_nodes.nodes : [];
@@ -27,6 +28,7 @@ export const AutomationForm: React.FC<SharedFormProps> = ({
     updated[idx] = { ...updated[idx], [field]: val };
     updateField(["flow_nodes", "nodes"], updated);
   };
+
   const handleAddNode = () => {
     updateField(
       ["flow_nodes", "nodes"],
@@ -66,12 +68,14 @@ export const AutomationForm: React.FC<SharedFormProps> = ({
     updatedTabs[tabIdx] = { ...updatedTabs[tabIdx], steps };
     updateField(["use_cases", "tabs"], updatedTabs);
   };
+
   const handleAddStep = (tabIdx: number) => {
     const updatedTabs = [...tabsList];
     const steps = Array.isArray(updatedTabs[tabIdx]?.steps) ? [...updatedTabs[tabIdx].steps] : [];
     updatedTabs[tabIdx] = { ...updatedTabs[tabIdx], steps: [...steps, { title: "", description: "" }] };
     updateField(["use_cases", "tabs"], updatedTabs);
   };
+
   const handleRemoveStep = (tabIdx: number, stepIdx: number) => {
     const updatedTabs = [...tabsList];
     const steps = Array.isArray(updatedTabs[tabIdx]?.steps) ? [...updatedTabs[tabIdx].steps] : [];
@@ -129,7 +133,7 @@ export const AutomationForm: React.FC<SharedFormProps> = ({
         )}
       </div>
 
-      {/* 2. Conversational Flow Nodes Section */}
+      {/* 2. Conversational Flow Nodes Section */}     
       <div>
         {renderHeader("flow_nodes", "Conversational Flow Nodes Directory")}
         {isOpenFlowNodes && (
