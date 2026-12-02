@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_STORAGE_URL: "https://backendwhatsappapi-380382042479.asia-south1.run.app/",
     NEXT_PUBLIC_FRONT_URL: "https://wabot.multiplestack.com",
   },
+  
   redirects: async () => {
     const list: any[] = [
       {
